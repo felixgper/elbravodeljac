@@ -323,7 +323,7 @@ document.querySelectorAll("[data-social]").forEach(placeholder => {
 })();
 
 /* Parallax del Torito Mecánico (práctica de scroll del curso).
-   El movimiento es pequeño para no distraer al visitante. */
+   Movimiento visible y limitado, sin distraer al visitante. */
 (() => {
     const imagenTorito = document.querySelector(".maintenance__mascot img");
     if (!imagenTorito) return;
@@ -341,8 +341,8 @@ document.querySelectorAll("[data-social]").forEach(placeholder => {
 
         const centroPantalla = window.innerHeight / 2;
         const centroTorito = seccion.top + seccion.height / 2;
-        const limite = window.innerWidth <= 760 ? 16 : 28;
-        const distancia = (centroPantalla - centroTorito) * 0.12;
+        const limite = window.innerWidth <= 760 ? 26 : 52;
+        const distancia = (centroPantalla - centroTorito) * 0.30;
         const movimiento = Math.max(-limite, Math.min(limite, distancia));
 
         imagenTorito.style.transform = "translateY(" + movimiento.toFixed(1) + "px)";
