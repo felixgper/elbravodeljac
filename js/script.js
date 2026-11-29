@@ -321,3 +321,35 @@ document.querySelectorAll("[data-social]").forEach(placeholder => {
     banner.classList.add("is-enhanced");
     show(0);
 })();
+
+/* Parallax del Torito Mecánico (práctica de scroll del curso).
+   El movimiento es pequeño para no distraer al visitante. */
+(() => {
+    const imagenTorito = document.querySelector(".maintenance__mascot img");
+    if (!imagenTorito) return;
+
+    const reducirMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    function moverTorito() {
+        if (reducirMovimiento.matches) {
+            imagenTorito.style.transform = "";
+            return;
+        }
+
+        const seccion = imagenTorito.parentElement.getBoundingClientRect();
+        if (seccion.bottom < 0 || seccion.top > window.innerHeight) return;
+
+        const centroPantalla = window.innerHeight / 2;
+        const centroTorito = seccion.top + seccion.height / 2;
+        const limite = window.innerWidth <= 760 ? 16 : 28;
+        const distancia = (centroPantalla - centroTorito) * 0.12;
+        const movimiento = Math.max(-limite, Math.min(limite, distancia));
+
+        imagenTorito.style.transform = "translateY(" + movimiento.toFixed(1) + "px)";
+    }
+
+    window.addEventListener("scroll", moverTorito, { passive: true });
+    window.addEventListener("resize", moverTorito);
+    reducirMovimiento.addEventListener("change", moverTorito);
+    moverTorito();
+})();
